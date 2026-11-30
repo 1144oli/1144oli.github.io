@@ -1,6 +1,6 @@
 ---
 title: Why is EVERYONE Homelabbing?
-date: 22/11/2025 Last edited on 2/10/2026
+date: 22/11/2025 Last edited on 30/11/2026
 ---
 
 ## What is Homelabbing?
@@ -76,6 +76,13 @@ For my setup, the goal is to have my Proxmox infrastructure continuously reporti
 #### Ignis
 I've also set up [Ignis](https://github.com/Nystik-gh/ignis), which lets me run Obsidian through a web browser. I've deployed it as an LXC on Proxmox so I can access my Obsidian vault from pretty much anywhere without needing the desktop application. For security, I've put [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/) in front of it as well as Basic Authentication on the website, giving me two layers of authentication before anyone can access the vault. It's another nice example of how I can take software I'd normally run locally and turn it into a self-hosted service in my homelab.
 
+### Finally bought a 3rd node
+This means that I can use HA, I havent set that up as of yet. I bought this node because of how underpowered by first main PVE node is. Its an old computer which isnt prepared to handle all of the services I had on it. So I've moved them. This new node is another Dell optiplex 7080 with a  Intel Core i5-8500 CPU and 16Gb DDR4. Only around 120Gb of storage, but its not my main storage thankfully. 
+
+![pve3 node](/photos/pve3.png)
+
+#### My Metric Server
+After HackSheffieldX I had [Grafana](https://grafana.com/) in the back of my mind. They were a sponsor of the event and it made me look more into the service. So I searched for a metric server and set it up for my homelab I used [InfluxDB](https://www.influxdata.com/) for storing and collecting data, and then a grafana pre-made dash for displaying this. (I added the docker image for grafana image rendering too) ![proxmox stats from grafana](/photos/Proxmox%20VE%20Cluster%20[Flux]-1796045595485.png)
 
 
 ___
